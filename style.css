@@ -1,0 +1,160 @@
+body {
+    background: #F3EEE3;
+    color: #1C1C1A;
+    font-family: "Newsreader", Georgia, serif;
+    font-size: 18px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+h1,
+h2,
+h3 {
+    font-family: "Archivo", sans-serif;
+    font-weight: 900;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+body {
+    background: #F3EEE3;
+    color: #1C1C1A;
+    font-family: "Newsreader", Georgia, serif;
+    font-size: 18px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+h1,
+h2,
+h3 {
+    font-family: "Archivo", sans-serif;
+    font-weight: 900;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* ===== Langkah 2: layout dua kolom ===== */
+
+body {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+}
+
+header {
+    grid-column: 1;
+    grid-row: 1 / span 3;
+    align-self: start;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    box-sizing: border-box;
+    padding: 48px;
+    border-right: 1px solid #D8D0BF;
+}
+
+section {
+    grid-column: 2;
+    padding: 48px;
+}
+
+@media (max-width: 800px) {
+    body {
+        display: block;
+    }
+    header {
+        position: static;
+        height: auto;
+        border-right: none;
+        padding: 32px 24px 8px;
+    }
+    section {
+        padding: 24px;
+    }
+}
+
+/* ===== Langkah 3: tipografi editorial ===== */
+
+header h1 {
+    font-size: clamp(40px, 5vw, 76px);
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+    margin: 0 0 24px;
+}
+
+section h2 {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #6B665C;
+}
+
+article {
+    margin-bottom: 64px;
+}
+
+article h3 {
+    font-size: 32px;
+    margin: 16px 0 4px;
+}
+
+article em {
+    font-family: "IBM Plex Mono", monospace;
+    font-style: normal;
+    font-size: 13px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #BE3A26;
+}
+
+a {
+    color: #BE3A26;
+}
+
+/* ===== Langkah 4: efek hover ===== */
+
+article img {
+    transition: transform 0.4s ease;
+}
+
+article:hover img {
+    transform: translateY(-8px) scale(1.02);
+}
+
+article h3 {
+    transition: color 0.3s ease;
+}
+
+article:hover h3 {
+    color: #BE3A26;
+}
+
+/* ===== Langkah 5: animasi saat menggulir ===== */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(32px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
